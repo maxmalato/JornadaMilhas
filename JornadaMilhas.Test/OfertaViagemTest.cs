@@ -32,7 +32,7 @@ public class OfertaViagemTest
         OfertaViagem ofertaViagem = new OfertaViagem(rota, periodo, preco);
 
         //asserts
-        Assert.Contains("Erro: A oferta de viagem não possui uma rota válida", ofertaViagem.Erros.Sumario);
+        Assert.Contains("A oferta de viagem não possui rota ou período válidos.", ofertaViagem.Erros.Sumario);
         Assert.False(ofertaViagem.EhValido);
     }
 
@@ -50,5 +50,20 @@ public class OfertaViagemTest
         // assert
         Assert.Contains("Erro: Data de ida não pode ser maior que a data de volta.", ofertaViagem.Erros.Sumario);
         Assert.False(ofertaViagem.EhValido);
+    }
+
+    [Fact(DisplayName = "Validar preço com valor negativo")]
+    public void OfertaViagem_ValorNegativo()
+    {
+        // arrange
+        Rota rota = new Rota("OrigemTeste", "DestinoTeste");
+        Periodo periodo = new Periodo(new DateTime(2026, 12, 01), new DateTime(2026, 12, 02));
+        var preco = -1.34;
+
+        // act
+        OfertaViagem ofertaViagem = new OfertaViagem(rota, periodo, preco);
+
+        // assert
+        Assert.Contains("O preço da oferta de viagem deve ser maior que zero.", ofertaViagem.Erros.Sumario);
     }
 }
