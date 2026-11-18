@@ -68,13 +68,14 @@ public class OfertaViagemConstrutor
         Assert.False(ofertaViagem.EhValido);
     }
 
-    [Fact(DisplayName = "Retorna mensagem de erro quando o preço for menor ou igual a zero")]
-    public void RetornaMensagemErroQuandoPrecoMenorOuIgualZero()
+    [Theory(DisplayName = "Retorna mensagem de erro quando o preço for menor ou igual a zero")]
+    [InlineData(0)]
+    [InlineData(-12)]
+    public void RetornaMensagemErroQuandoPrecoMenorOuIgualZero(double preco)
     {
         // arrange
         Rota rota = new Rota("OrigemTeste", "DestinoTeste");
         Periodo periodo = new Periodo(new DateTime(2026, 12, 01), new DateTime(2026, 12, 02));
-        var preco = -1.34;
 
         // act
         OfertaViagem ofertaViagem = new OfertaViagem(rota, periodo, preco);

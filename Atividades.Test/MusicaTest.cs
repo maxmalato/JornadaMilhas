@@ -2,12 +2,12 @@
 
 public class MusicaTest
 {
-    [Fact(DisplayName = "Valida se uma música é criada com nome")]
-    public void Musica_Com_Nome_Valido()
+    [Theory(DisplayName = "Retorna válido ou não uma música criada")]
+    [InlineData(null, false)]
+    [InlineData("", false)]
+    [InlineData("Música de teste", true)]
+    public void RetornaValidoOuInvalidoMusicaCriada(string nomeMusica, bool validacao)
     {
-        // arrange
-        var nomeMusica = "Nome da música";
-
         // act
         var musica = new Musica(nomeMusica);
 
@@ -20,7 +20,7 @@ public class MusicaTest
     {
         // arrange
         var nomeMusica = "Nome da música para teste";
-        var identificadorMusica = 10;
+        var identificadorMusica = -1;
 
         // act
         var musica = new Musica(nomeMusica) { Id = identificadorMusica };
