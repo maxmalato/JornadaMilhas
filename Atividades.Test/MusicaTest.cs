@@ -2,17 +2,33 @@
 
 public class MusicaTest
 {
-    [Theory(DisplayName = "Retorna válido ou não uma música criada")]
-    [InlineData(null, false)]
-    [InlineData("", false)]
-    [InlineData("Música de teste", true)]
-    public void RetornaValidoOuInvalidoMusicaCriada(string nomeMusica, bool validacao)
+    [Theory(DisplayName = "Deve criar a música quando nome for válido")]
+    [InlineData("Música de teste")]
+    [InlineData("Música de teste 2")]
+    public void Deve_Criar_Musica_Quando_Nome_For_Valido(string nomeMusica)
     {
-        // act
-        var musica = new Musica(nomeMusica);
+        // Arrange
+        var nomeEsperado = nomeMusica;
 
-        // assert
-        Assert.Equal(nomeMusica, musica.Nome);
+        // Act
+        var musica = new Musica(nomeEsperado);
+
+        // Assert
+        Assert.NotNull(musica);
+        Assert.Equal(nomeEsperado, musica.Nome);
+    }
+
+    [Theory(DisplayName = "Deve lançar exceção quando o nome da música for vazio ou nulo")]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData(" ")]
+    public void Deve_Lancar_Excecao_Quando_Nome_For_String_Vazia_Ou_Nulo(string? nomeMusicaInvalido)
+    {
+        // Arrange e Act
+        var acao = () => new Musica(nomeMusicaInvalido!);
+
+        // Assert
+        Assert.Throws<ArgumentException>(acao);
     }
 
     [Fact(DisplayName = "Valida o identificador da música iniciado corretamente")]
