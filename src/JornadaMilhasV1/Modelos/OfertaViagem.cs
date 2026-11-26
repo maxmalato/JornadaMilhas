@@ -4,19 +4,29 @@ namespace JornadaMilhasV1.Modelos;
 
 public class OfertaViagem : Valida
 {
-    private double desconto;
+    private double _desconto;
+    private const double DescontoMaximo = 0.7;
 
     public int Id { get; set; }
     public Rota Rota { get; set; }
     public Periodo Periodo { get; set; }
     public double Preco { get; set; }
+
     public double Desconto
     {
-        get => desconto;
+        get => _desconto;
         set
         {
-            desconto = value;
-            Preco -= value;
+            _desconto = value;
+
+            if (_desconto >= Preco)
+            {
+                Preco *= (1 - DescontoMaximo);
+            }
+            else
+            {
+                Preco -= _desconto;
+            }
         }
     }
 
@@ -31,7 +41,8 @@ public class OfertaViagem : Valida
 
     public override string ToString()
     {
-        return $"Origem: {Rota.Origem}, Destino: {Rota.Destino}, Data de Ida: {Periodo.DataInicial.ToShortDateString()}, Data de Volta: {Periodo.DataFinal.ToShortDateString()}, Preço: {Preco:C}";
+        return
+            $"Origem: {Rota.Origem}, Destino: {Rota.Destino}, Data de Ida: {Periodo.DataInicial.ToShortDateString()}, Data de Volta: {Periodo.DataFinal.ToShortDateString()}, Preço: {Preco:C}";
     }
 
     protected override void Validar()
