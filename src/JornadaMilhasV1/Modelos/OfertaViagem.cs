@@ -19,11 +19,12 @@ public class OfertaViagem : Valida
         {
             _desconto = value;
 
+            // Desconto máximo de 70%
             if (_desconto >= Preco)
             {
                 Preco *= (1 - DescontoMaximo);
             }
-            else
+            else if (_desconto > 0)
             {
                 Preco -= _desconto;
             }

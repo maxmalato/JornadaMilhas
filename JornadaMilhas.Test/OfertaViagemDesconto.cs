@@ -49,5 +49,23 @@ public class OfertaViagemDesconto
         // Assert
         Assert.Equal(precoComDesconto, oferta.Preco, 0.001);
     }
+    
+    [Fact(DisplayName = "Retorna preço atual quando desconto for negativo")]
+    public void RetornaPrecoAtualQuandoDescontoNegativo()
+    {
+        // Arrange
+        Rota rota = new("OrigemTeste", "DestinoTeste");
+        Periodo periodo = new(new DateTime(2026, 12, 01), new DateTime(2026, 12, 02));
+        double precoOriginal = 100.00;
+        double desconto = -27.00;
+        double precoComDesconto = precoOriginal;
+
+        // Act
+        OfertaViagem oferta = new(rota, periodo, precoOriginal);
+        oferta.Desconto = desconto;
+
+        // Assert
+        Assert.Equal(precoComDesconto, oferta.Preco);
+    }
 
 }
