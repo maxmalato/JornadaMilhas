@@ -2,11 +2,13 @@ namespace Atividades;
 
 public class Musica
 {
+    private int? _anoLancamento;
+
     public Musica(string nome)
     {
         if (string.IsNullOrWhiteSpace(nome))
         {
-            throw new ArgumentException(nameof(nome), "O nome da música não pode ser nulo ou vazio");
+            throw new ArgumentException("O nome da música não pode ser nulo ou vazio", nameof(nome));
         }
 
         Nome = nome;
@@ -15,6 +17,12 @@ public class Musica
     public string Nome { get; set; }
     public int Id { get; init; }
     public string Artista { get; set; } = string.Empty;
+
+    public int? AnoLancamento
+    {
+        get => _anoLancamento;
+        set => _anoLancamento = value <= 0 ? null : value;
+    }
 
     public void ExibirFichaTecnica()
     {

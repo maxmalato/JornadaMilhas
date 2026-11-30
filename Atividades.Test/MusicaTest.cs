@@ -1,68 +1,77 @@
-﻿namespace Atividades.Test;
+namespace Atividades.Test;
 
 public class MusicaTest
 {
-    [Theory(DisplayName = "Deve criar a música quando nome for válido")]
+    // Metodo_Cenario_ResultadoEsperado
+    
+    [Theory(DisplayName = "Cria a música quando o nome for válido")]
     [InlineData("Música de teste")]
     [InlineData("Música de teste 2")]
-    public void Deve_Criar_Musica_Quando_Nome_For_Valido(string nomeMusica)
+    public void Construtor_NomeValido_CriaMusicaComNomeInformado(string nomeEsperado)
     {
-        // Arrange
-        var nomeEsperado = nomeMusica;
-
         // Act
         var musica = new Musica(nomeEsperado);
 
         // Assert
-        Assert.NotNull(musica);
         Assert.Equal(nomeEsperado, musica.Nome);
     }
 
-    [Theory(DisplayName = "Deve lançar exceção quando o nome da música for vazio ou nulo")]
+    [Theory(DisplayName = "Lança exceção quando o nome da música for nulo, vazio ou espaço em branco")]
     [InlineData(null)]
     [InlineData("")]
     [InlineData(" ")]
-    public void Deve_Lancar_Excecao_Quando_Nome_For_String_Vazia_Ou_Nulo(string? nomeMusicaInvalido)
+    public void Construtor_NomeNuloVazioOuEspacoEmBranco_LancaArgumentException(string? nomeInvalido)
     {
-        // Arrange e Act
-        var acao = () => new Musica(nomeMusicaInvalido!);
+        // Act
+        var acao = () => new Musica(nomeInvalido!);
 
         // Assert
-        Assert.Throws<ArgumentException>(acao);
+        var excecao = Assert.Throws<ArgumentException>(acao);
+        Assert.Equal("nome", excecao.ParamName);
     }
 
-    [Fact(DisplayName = "Valida o identificador da música iniciado corretamente")]
-    public void Musica_Identificador_Valido()
+    [Fact(DisplayName = "Retorna o identificador informado na criação da música")]
+    public void Id_ValorInformadoNaCriacao_RetornaMesmoValor()
     {
-        // arrange
-        var nomeMusica = "Nome da música para teste";
-        var identificadorMusica = -1;
+        // Arrange
+        var nome = "Nome da música para teste";
+        var idEsperado = 1;
 
-        // act
-        var musica = new Musica(nomeMusica) { Id = identificadorMusica };
+        // Act
+        var musica = new Musica(nome) { Id = idEsperado };
 
-        // assert
-        Assert.Equal(identificadorMusica, musica.Id);
+        // Assert
+        Assert.Equal(idEsperado, musica.Id);
     }
 
-    [Fact(DisplayName = "Valida a saída do método ToString")]
-    public void Musica_ToString_Valido()
+    [Theory(DisplayName = "Retorna nulo quando o ano de lançamento for menor ou igual a zero")]
+    [InlineData(0)]
+    [InlineData(-2)]
+    public void AnoLancamento_ValorMenorOuIgualAZero_RetornaNulo(int anoLancamentoInvalido)
     {
-        // arrange
-        var nomeMusica = "Nome da música com método ToString";
-        var identificadorMusica = 13;
+        // Arrange
+        var musica = new Musica("Nome da música de teste");
 
-        var musica = new Musica(nomeMusica)
-        {
-            Id = identificadorMusica
-        };
+        // Act
+        musica.AnoLancamento = anoLancamentoInvalido;
 
-        var toStringEsperado = $@"Id: {identificadorMusica} Nome: {nomeMusica}";
+        // Assert
+        Assert.Null(musica.AnoLancamento);
+    }
 
-        // act
+    [Fact(DisplayName = "Retorna o texto formatado com identificador e nome da música")]
+    public void ToString_MusicaComIdENome_RetornaTextoFormatado()
+    {
+        // Arrange
+        var nome = "Nome da música com método ToString";
+        var id = 13;
+        var musica = new Musica(nome) { Id = id };
+        var textoEsperado = $"Id: {id} Nome: {nome}";
+
+        // Act
         var resultado = musica.ToString();
 
-        // assert
-        Assert.Equal(toStringEsperado, resultado);
+        // Assert
+        Assert.Equal(textoEsperado, resultado);
     }
 }
