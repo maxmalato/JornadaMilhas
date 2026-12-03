@@ -3,6 +3,7 @@ namespace Atividades;
 public class Musica
 {
     private int? _anoLancamento;
+    private string _artista = "Artista desconhecido";
 
     public Musica(string nome)
     {
@@ -16,7 +17,14 @@ public class Musica
 
     public string Nome { get; set; }
     public int Id { get; init; }
-    public string Artista { get; set; } = string.Empty;
+
+    public string Artista
+    {
+        get => _artista;
+        init => _artista = string.IsNullOrWhiteSpace(value)
+            ? "Artista desconhecido"
+            : value;
+    }
 
     public int? AnoLancamento
     {

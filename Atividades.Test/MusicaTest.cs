@@ -3,7 +3,7 @@ namespace Atividades.Test;
 public class MusicaTest
 {
     // Metodo_Cenario_ResultadoEsperado
-    
+
     [Theory(DisplayName = "Cria a música quando o nome for válido")]
     [InlineData("Música de teste")]
     [InlineData("Música de teste 2")]
@@ -73,5 +73,26 @@ public class MusicaTest
 
         // Assert
         Assert.Equal(textoEsperado, resultado);
+    }
+
+    [Theory(DisplayName = "Retorna 'Artista desconhecido' quando artista for nulo ou vazio")]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData(" ")]
+    public void RetornaArtistaDesconhecidoQuandoArtistaForNuloOuVazio(string artistaInvalido)
+    {
+        // Arrange
+        var musica = new Musica("Música de Teste")
+        {
+            AnoLancamento = 2026,
+            Artista = artistaInvalido,
+            Id = 13
+        };
+        
+        // Act
+        var resultado = musica.Artista;
+
+        // Assert
+        Assert.Equal("Artista desconhecido", resultado);
     }
 }
