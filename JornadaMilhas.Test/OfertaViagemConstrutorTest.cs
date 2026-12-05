@@ -82,4 +82,23 @@ public class OfertaViagemConstrutorTest
         // Assert
         Assert.Contains("O preço da oferta de viagem deve ser maior que zero.", ofertaViagem.Erros.Sumario);
     }
+
+    [Fact(DisplayName = "Retorna 3 erros quando período, rota e preço for inválido")]
+    public void RetornaTresErrosQuandoPeriodoRotaEPrecoForInvalido()
+    {
+        // Arrange
+        var quantidadeEsperada = 3;
+        Rota rota = null;
+        var periodo = new Periodo(new DateTime(2026, 12, 03), new DateTime(2026, 12, 02));
+        var preco = -100.00;
+        
+        // Act
+        OfertaViagem ofertaViagem = new(rota, periodo, preco);
+        
+        // Assert
+        Assert.Equal(quantidadeEsperada, ofertaViagem.Erros.Count());
+        
+        
+
+    }
 }
