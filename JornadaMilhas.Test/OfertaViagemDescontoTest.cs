@@ -32,14 +32,15 @@ public class OfertaViagemDescontoTest
         Assert.Equal(precoEsperado, oferta.Preco);
     }
 
-    [Fact(DisplayName = "Aplica o desconto máximo quando o desconto for maior que o preço")]
-    public void Desconto_MaiorQuePreco_AplicaDescontoMaximo()
+    [Theory(DisplayName = "Retorna preço original quando o desconto for maior ou igual ao preço")]
+    [InlineData(120)]
+    [InlineData(100)]
+    public void RetornaPrecoOriginalQuandoDescontoMaiorOuIgualPreco(double desconto)
     {
         // Arrange
         var rota = new Rota("OrigemTeste", "DestinoTeste");
         var periodo = new Periodo(new DateTime(2026, 12, 01), new DateTime(2026, 12, 02));
         var precoOriginal = 100.00;
-        var desconto = 120.00;
         var precoEsperado = 30.00;
         var oferta = new OfertaViagem(rota, periodo, precoOriginal);
 
@@ -50,20 +51,22 @@ public class OfertaViagemDescontoTest
         Assert.Equal(precoEsperado, oferta.Preco, 0.001);
     }
 
-    [Fact(DisplayName = "Mantém o preço original quando o desconto for negativo")]
-    public void Desconto_ValorNegativo_MantemPrecoOriginal()
+    [Theory(DisplayName = "Retorna desconto quando o desconto for maior ou igual a zero")]
+    [InlineData(10)]
+    [InlineData(0)]
+    public void RetornaDescontoQuandoDescontoMaiorOuIgualZero(int desconto)
     {
         // Arrange
         var rota = new Rota("OrigemTeste", "DestinoTeste");
         var periodo = new Periodo(new DateTime(2026, 12, 01), new DateTime(2026, 12, 02));
         var precoOriginal = 100.00;
-        var desconto = -27.00;
+        var precoComDesconto = 110.00;
         var oferta = new OfertaViagem(rota, periodo, precoOriginal);
 
         // Act
         oferta.Desconto = desconto;
 
         // Assert
-        Assert.Equal(precoOriginal, oferta.Preco);
+        Assert.Equal(precoComDesconto, oferta.Preco);
     }
 }

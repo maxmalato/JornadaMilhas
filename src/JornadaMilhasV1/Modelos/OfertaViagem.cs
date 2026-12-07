@@ -24,7 +24,7 @@ public class OfertaViagem : Valida
             {
                 Preco *= (1 - DescontoMaximo);
             }
-            else if (_desconto > 0)
+            else if (_desconto >= 0)
             {
                 Preco -= _desconto;
             }

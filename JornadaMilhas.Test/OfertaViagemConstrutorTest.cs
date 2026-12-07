@@ -91,14 +91,14 @@ public class OfertaViagemConstrutorTest
         Rota rota = null;
         var periodo = new Periodo(new DateTime(2026, 12, 03), new DateTime(2026, 12, 02));
         var preco = -100.00;
-        
+
         // Act
         OfertaViagem ofertaViagem = new(rota, periodo, preco);
-        
+
         // Assert
         Assert.Equal(quantidadeEsperada, ofertaViagem.Erros.Count());
-        
-        
+
+
 
     }
 }
