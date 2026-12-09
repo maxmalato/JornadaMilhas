@@ -51,16 +51,15 @@ public class OfertaViagemDescontoTest
         Assert.Equal(precoEsperado, oferta.Preco, 0.001);
     }
 
-    [Theory(DisplayName = "Retorna desconto quando o desconto for maior ou igual a zero")]
-    [InlineData(10)]
-    [InlineData(0)]
-    public void RetornaDescontoQuandoDescontoMaiorOuIgualZero(int desconto)
+    [Theory(DisplayName = "Retorna desconto quando o desconto for maior que zero")]
+    [InlineData(10, 90)]
+    [InlineData(0, 100)]
+    public void RetornaDescontoQuandoDescontoMaiorZero(double desconto, double precoComDesconto)
     {
         // Arrange
         var rota = new Rota("OrigemTeste", "DestinoTeste");
         var periodo = new Periodo(new DateTime(2026, 12, 01), new DateTime(2026, 12, 02));
         var precoOriginal = 100.00;
-        var precoComDesconto = 110.00;
         var oferta = new OfertaViagem(rota, periodo, precoOriginal);
 
         // Act
