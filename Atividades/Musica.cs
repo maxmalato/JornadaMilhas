@@ -2,43 +2,40 @@ namespace Atividades;
 
 public class Musica
 {
-    private int? _anoLancamento;
-    private string _artista = "Artista desconhecido";
-
-    public Musica(string nome)
+    public Musica(string nomeMusica)
     {
-        if (string.IsNullOrWhiteSpace(nome))
+        if (string.IsNullOrWhiteSpace(nomeMusica))
         {
-            throw new ArgumentException("O nome da música não pode ser nulo ou vazio", nameof(nome));
+            throw new ArgumentException("O nome da música não pode ser nulo ou vazio", nameof(nomeMusica));
         }
 
-        Nome = nome;
+        NomeMusica = nomeMusica;
     }
 
-    public string Nome { get; set; }
+    public string NomeMusica { get; set; }
     public int Id { get; init; }
 
     public string Artista
     {
-        get => _artista;
-        init => _artista = string.IsNullOrWhiteSpace(value)
+        get;
+        set => field = string.IsNullOrWhiteSpace(value)
             ? "Artista desconhecido"
-            : value;
+            : value.Trim();
     }
 
     public int? AnoLancamento
     {
-        get => _anoLancamento;
-        set => _anoLancamento = value <= 0 ? null : value;
+        get;
+        set => field = value <= 0 ? null : value;
     }
 
     public void ExibirFichaTecnica()
     {
-        Console.WriteLine($"Nome: {Nome}");
+        Console.WriteLine($"Nome: {NomeMusica}");
     }
 
     public override string ToString()
     {
-        return @$"Id: {Id} Nome: {Nome}";
+        return @$"Id: {Id} Nome: {NomeMusica}";
     }
 }

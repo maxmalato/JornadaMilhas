@@ -2,32 +2,32 @@ namespace Atividades.Test;
 
 public class MusicaTest
 {
-    // Metodo_Cenario_ResultadoEsperado
 
-    [Theory(DisplayName = "Cria a música quando o nome for válido")]
+
+    [Theory(DisplayName = "Retorna nome válido quando a música é criada")]
     [InlineData("Música de teste")]
-    [InlineData("Música de teste 2")]
-    public void Construtor_NomeValido_CriaMusicaComNomeInformado(string nomeEsperado)
+    [InlineData("Musica de teste 2")]
+    public void RetornaNomeValidoQuandoMusicaECriada(string nomeEsperado)
     {
         // Act
         var musica = new Musica(nomeEsperado);
 
         // Assert
-        Assert.Equal(nomeEsperado, musica.Nome);
+        Assert.Equal(nomeEsperado, musica.NomeMusica);
     }
 
-    [Theory(DisplayName = "Lança exceção quando o nome da música for nulo, vazio ou espaço em branco")]
+    [Theory(DisplayName = "Retorna uma exceção quando o nome da música for nulo, vazio ou espaço em branco")]
     [InlineData(null)]
     [InlineData("")]
     [InlineData(" ")]
-    public void Construtor_NomeNuloVazioOuEspacoEmBranco_LancaArgumentException(string? nomeInvalido)
+    public void RetornaExececaoQuandoNomeMusicaForNuloOuVazioOuEspacoEmBranco(string nomeInvalido)
     {
         // Act
-        var acao = () => new Musica(nomeInvalido!);
+        var acao = () => new Musica(nomeInvalido);
 
         // Assert
         var excecao = Assert.Throws<ArgumentException>(acao);
-        Assert.Equal("nome", excecao.ParamName);
+        Assert.StartsWith("O nome da música não pode ser nulo ou vazio", excecao.Message);
     }
 
     [Fact(DisplayName = "Retorna o identificador informado na criação da música")]
@@ -85,10 +85,10 @@ public class MusicaTest
         var musica = new Musica("Música de Teste")
         {
             AnoLancamento = 2026,
-            Artista = artistaInvalido,
+            Artista = artistaInvalido!,
             Id = 13
         };
-        
+
         // Act
         var resultado = musica.Artista;
 
