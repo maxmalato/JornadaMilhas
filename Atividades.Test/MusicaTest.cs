@@ -44,10 +44,10 @@ public class MusicaTest
         Assert.Equal(idEsperado, musica.Id);
     }
 
-    [Theory(DisplayName = "Retorna nulo quando o ano de lançamento for menor ou igual a zero")]
+    [Theory(DisplayName = "Retorna nulo o ano do lançamento quando for menor ou igual a zero")]
     [InlineData(0)]
     [InlineData(-2)]
-    public void AnoLancamento_ValorMenorOuIgualAZero_RetornaNulo(int anoLancamentoInvalido)
+    public void RetornaNuloAnoLancamentoQuandoMenorOuIgualZero(int anoLancamentoInvalido)
     {
         // Arrange
         var musica = new Musica("Nome da música de teste");
@@ -57,6 +57,21 @@ public class MusicaTest
 
         // Assert
         Assert.Null(musica.AnoLancamento);
+    }
+
+    [Fact(DisplayName = "Retorna ano do lançamento quando o for maior do que zero")]
+    public void RetornaAnoLancamentoQuandoForMaiorZero()
+    {
+        // Arrange
+        const int anoLancamentoEsperado = 2026;
+        var musica = new Musica("nome da música teste")
+        {
+            // Act
+            AnoLancamento = anoLancamentoEsperado
+        };
+
+        // Assert
+        Assert.Equal(anoLancamentoEsperado, musica.AnoLancamento);
     }
 
     [Fact(DisplayName = "Retorna o texto formatado com identificador e nome da música")]
@@ -79,20 +94,35 @@ public class MusicaTest
     [InlineData(null)]
     [InlineData("")]
     [InlineData(" ")]
-    public void RetornaArtistaDesconhecidoQuandoArtistaForNuloOuVazio(string artistaInvalido)
+    public void RetornaArtistaDesconhecidoQuandoArtistaForNuloOuVazio(string? artistaInvalido)
     {
         // Arrange
         var musica = new Musica("Música de Teste")
         {
+            // Act
+            Artista = artistaInvalido
+        };
+
+        // Assert
+        Assert.Equal("Artista desconhecido", musica.Artista);
+    }
+
+    [Fact(DisplayName = "Retorna o nome do artista quando for válido")]
+    public void RetornaNomeArtistaQuandoForValido()
+    {
+        // Arrange
+        const string nomeArtistaEsperado = "Artista de teste 2";
+        var musica = new Musica("Música de teste 2")
+        {
             AnoLancamento = 2026,
-            Artista = artistaInvalido!,
-            Id = 13
+            Id = 14,
+            Artista = $" {nomeArtistaEsperado} "
         };
 
         // Act
         var resultado = musica.Artista;
 
         // Assert
-        Assert.Equal("Artista desconhecido", resultado);
+        Assert.Equal(nomeArtistaEsperado, resultado);
     }
 }
