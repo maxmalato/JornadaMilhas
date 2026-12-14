@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace JornadaMilhasV1.Gerencidor;
+
 public class GerenciadorDeOfertas
 {
     private List<OfertaViagem> ofertaViagem = new List<OfertaViagem>();
@@ -48,7 +49,8 @@ public class GerenciadorDeOfertas
             return;
         }
 
-        OfertaViagem ofertaCadastrada = new OfertaViagem(new Rota(origem, destino), new Periodo(dataIda, dataVolta), preco);
+        OfertaViagem ofertaCadastrada =
+            new OfertaViagem(new Rota(origem, destino), new Periodo(dataIda, dataVolta), preco);
         AdicionarOfertaNaLista(ofertaCadastrada);
 
         Console.WriteLine("\nOferta cadastrada com sucesso.");
@@ -61,16 +63,21 @@ public class GerenciadorDeOfertas
             ofertaViagem.Add(ofertaCadastrada);
             return true;
         }
-        return false;
 
+        return false;
     }
+
+    public OfertaViagem? RecuperaMaiorDesconto(Func<OfertaViagem, bool> filtro) => ofertaViagem.FirstOrDefault();
 
 
     public void CarregarOfertas()
     {
-        AdicionarOfertaNaLista(new OfertaViagem(new Rota("São Paulo", "Curitiba"), new Periodo(new DateTime(2024, 1, 15), new DateTime(2024, 1, 20)), 500));
-        AdicionarOfertaNaLista(new OfertaViagem(new Rota("Recife", "Rio de Janeiro"), new Periodo(new DateTime(2024, 2, 10), new DateTime(2024, 2, 15)), 700));
-        AdicionarOfertaNaLista(new OfertaViagem(new Rota("Acre", "Brasília"), new Periodo(new DateTime(2024, 3, 5), new DateTime(2024, 3, 10)), 600));
+        AdicionarOfertaNaLista(new OfertaViagem(new Rota("São Paulo", "Curitiba"),
+            new Periodo(new DateTime(2024, 1, 15), new DateTime(2024, 1, 20)), 500));
+        AdicionarOfertaNaLista(new OfertaViagem(new Rota("Recife", "Rio de Janeiro"),
+            new Periodo(new DateTime(2024, 2, 10), new DateTime(2024, 2, 15)), 700));
+        AdicionarOfertaNaLista(new OfertaViagem(new Rota("Acre", "Brasília"),
+            new Periodo(new DateTime(2024, 3, 5), new DateTime(2024, 3, 10)), 600));
     }
 
     public void ExibirTodasAsOfertas()

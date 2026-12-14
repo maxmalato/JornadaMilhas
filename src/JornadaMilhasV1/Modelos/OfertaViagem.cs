@@ -11,6 +11,7 @@ public class OfertaViagem : Valida
     public Rota Rota { get; set; }
     public Periodo Periodo { get; set; }
     public double Preco { get; set; }
+    public bool Ativa { get; set; }
 
     public double Desconto
     {
