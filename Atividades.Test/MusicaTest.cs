@@ -1,29 +1,35 @@
+using Bogus;
+
 namespace Atividades.Test;
 
 public class MusicaTest
 {
+    // O xUnit cria uma nova instância desta classe para cada teste,
+    // então os campos abaixo não são compartilhados entre testes.
+    private readonly Faker _faker = new("pt_BR");
+    private readonly MusicaFaker _musicaFaker = new();
 
-
-    [Theory(DisplayName = "Retorna nome válido quando a música é criada")]
-    [InlineData("Música de teste")]
-    [InlineData("Musica de teste 2")]
-    public void RetornaNomeValidoQuandoMusicaECriada(string nomeEsperado)
+    [Fact(DisplayName = "Retorna nome válido quando a música é criada")]
+    public void RetornaNomeValidoQuandoMusicaECriada()
     {
+        // Arrange
+        var nomeMusica = _faker.Lorem.Sentence(3).TrimEnd('.');
+
         // Act
-        var musica = new Musica(nomeEsperado);
+        var musica = new Musica(nomeMusica);
 
         // Assert
-        Assert.Equal(nomeEsperado, musica.NomeMusica);
+        Assert.Equal(nomeMusica, musica.NomeMusica);
     }
 
     [Theory(DisplayName = "Retorna uma exceção quando o nome da música for nulo, vazio ou espaço em branco")]
     [InlineData(null)]
     [InlineData("")]
     [InlineData(" ")]
-    public void RetornaExececaoQuandoNomeMusicaForNuloOuVazioOuEspacoEmBranco(string nomeInvalido)
+    public void RetornaExcecaoQuandoNomeMusicaForNuloOuVazioOuEspacoEmBranco(string? nomeInvalido)
     {
         // Act
-        var acao = () => new Musica(nomeInvalido);
+        var acao = () => new Musica(nomeInvalido!);
 
         // Assert
         var excecao = Assert.Throws<ArgumentException>(acao);
@@ -34,11 +40,11 @@ public class MusicaTest
     public void Id_ValorInformadoNaCriacao_RetornaMesmoValor()
     {
         // Arrange
-        var nome = "Nome da música para teste";
-        var idEsperado = 1;
+        var nomeMusica = _faker.Lorem.Sentence(3).TrimEnd('.');
+        var idEsperado = _faker.Random.Int();
 
         // Act
-        var musica = new Musica(nome) { Id = idEsperado };
+        var musica = new Musica(nomeMusica) { Id = idEsperado };
 
         // Assert
         Assert.Equal(idEsperado, musica.Id);
@@ -50,7 +56,7 @@ public class MusicaTest
     public void RetornaNuloAnoLancamentoQuandoMenorOuIgualZero(int anoLancamentoInvalido)
     {
         // Arrange
-        var musica = new Musica("Nome da música de teste");
+        var musica = _musicaFaker.Generate();
 
         // Act
         musica.AnoLancamento = anoLancamentoInvalido;
@@ -59,29 +65,26 @@ public class MusicaTest
         Assert.Null(musica.AnoLancamento);
     }
 
-    [Fact(DisplayName = "Retorna ano do lançamento quando o for maior do que zero")]
+    [Fact(DisplayName = "Retorna ano do lançamento quando for maior do que zero")]
     public void RetornaAnoLancamentoQuandoForMaiorZero()
     {
         // Arrange
-        const int anoLancamentoEsperado = 2026;
-        var musica = new Musica("nome da música teste")
-        {
-            // Act
-            AnoLancamento = anoLancamentoEsperado
-        };
+        var musica = _musicaFaker.Generate();
+        var anoLancamento = _faker.Random.Int(1900, DateTime.Today.Year);
+
+        // Act
+        musica.AnoLancamento = anoLancamento;
 
         // Assert
-        Assert.Equal(anoLancamentoEsperado, musica.AnoLancamento);
+        Assert.Equal(anoLancamento, musica.AnoLancamento);
     }
 
     [Fact(DisplayName = "Retorna o texto formatado com identificador e nome da música")]
     public void ToString_MusicaComIdENome_RetornaTextoFormatado()
     {
         // Arrange
-        var nome = "Nome da música com método ToString";
-        var id = 13;
-        var musica = new Musica(nome) { Id = id };
-        var textoEsperado = $"Id: {id} Nome: {nome}";
+        var musica = _musicaFaker.Generate();
+        var textoEsperado = $"Id: {musica.Id} Nome: {musica.NomeMusica}";
 
         // Act
         var resultado = musica.ToString();
@@ -97,32 +100,26 @@ public class MusicaTest
     public void RetornaArtistaDesconhecidoQuandoArtistaForNuloOuVazio(string? artistaInvalido)
     {
         // Arrange
-        var musica = new Musica("Música de Teste")
-        {
-            // Act
-            Artista = artistaInvalido
-        };
+        var musica = _musicaFaker.Generate();
+
+        // Act
+        musica.Artista = artistaInvalido;
 
         // Assert
         Assert.Equal("Artista desconhecido", musica.Artista);
     }
 
-    [Fact(DisplayName = "Retorna o nome do artista quando for válido")]
+    [Fact(DisplayName = "Retorna o nome do artista sem espaços nas extremidades quando for válido")]
     public void RetornaNomeArtistaQuandoForValido()
     {
         // Arrange
-        const string nomeArtistaEsperado = "Artista de teste 2";
-        var musica = new Musica("Música de teste 2")
-        {
-            AnoLancamento = 2026,
-            Id = 14,
-            Artista = $" {nomeArtistaEsperado} "
-        };
+        var musica = _musicaFaker.Generate();
+        var artista = _faker.Name.FullName();
 
         // Act
-        var resultado = musica.Artista;
+        musica.Artista = $" {artista} ";
 
         // Assert
-        Assert.Equal(nomeArtistaEsperado, resultado);
+        Assert.Equal(artista, musica.Artista);
     }
 }

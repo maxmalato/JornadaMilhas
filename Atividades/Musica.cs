@@ -15,7 +15,7 @@ public class Musica
     public string NomeMusica { get; set; }
     public int Id { get; init; }
 
-    public string Artista
+    public string? Artista
     {
         get;
         set => field = string.IsNullOrWhiteSpace(value)
